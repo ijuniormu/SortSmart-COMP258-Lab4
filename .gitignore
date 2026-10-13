@@ -17,6 +17,10 @@ venv/
 !/data/.gitkeep
 /models/*
 !/models/.gitkeep
+/models/**/*.keras
+
+# Node / frontend artifacts
+node_modules/
 
 # Editor and OS files
 .DS_Store
