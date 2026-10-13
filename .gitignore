@@ -1,0 +1,29 @@
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Data and model artifacts
+# Keep these directories for project structure, but do not commit large runtime files
+/data/*
+!/data/.gitkeep
+/models/*
+!/models/.gitkeep
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+
+# Build and packaging artifacts
+build/
+dist/
+*.egg-info/

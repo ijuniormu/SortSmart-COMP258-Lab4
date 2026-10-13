@@ -1,2 +1,30 @@
 # sort-smart-comp258
-SortSmart project for COMP258
+
+SortSmart is a COMP258 project focused on building a smart sorting and recommendation workflow for structured data and model-driven decision support.
+
+## Repository structure
+
+- `data/` — project data files (ignored by default; add scripts only)
+- `notebooks/` — exploratory analysis and experiments
+- `src/data/` — data loading, cleaning, and preprocessing code
+- `src/training/` — model training and evaluation logic
+- `src/backend/` — backend services and APIs
+- `src/frontend/` — frontend application code
+- `src/genai/` — LLM and generative AI integration code
+- `tests/` — automated tests
+- `docs/` — project documentation
+- `models/` — trained model artifacts (small placeholder kept in repo)
+
+## Getting started
+
+1. Create a virtual environment and install dependencies.
+2. Copy `.env.example` to `.env` and fill in required values.
+3. Use the project code under `src/` for the relevant feature area.
+4. Keep data and model output files out of version control unless explicitly required.
+
+## Typical workflow
+
+- Work from `develop` for ongoing integration.
+- Create feature branches from `develop` for individual tasks.
+- Open pull requests back into `develop`.
+- Merge into `main` for stable releases.
