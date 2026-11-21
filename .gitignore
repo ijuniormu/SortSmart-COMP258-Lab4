@@ -15,6 +15,9 @@ venv/
 # Keep these directories for project structure, but do not commit large runtime files
 /data/*
 !/data/.gitkeep
+!/data/manifests/
+!/data/manifests/*.csv
+!/data/manifests/*.json
 /models/*
 !/models/.gitkeep
 /models/**/*.keras

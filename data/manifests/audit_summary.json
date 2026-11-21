@@ -1,0 +1,49 @@
+{
+  "seed": 42,
+  "class_root": "data/dataset-resized",
+  "expected_classes": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ],
+  "found_classes": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ],
+  "missing_expected_classes": [],
+  "unexpected_class_directories": [],
+  "valid_images": 2527,
+  "images_used_for_splits": 2524,
+  "duplicate_copies_excluded_from_splits": 3,
+  "corrupt_images": 0,
+  "exact_duplicate_files": 6,
+  "exact_duplicate_hash_groups": 3,
+  "class_counts_before_deduplication": {
+    "cardboard": 403,
+    "glass": 501,
+    "metal": 410,
+    "paper": 594,
+    "plastic": 482,
+    "trash": 137
+  },
+  "class_counts_used_for_splits": {
+    "cardboard": 403,
+    "glass": 501,
+    "metal": 409,
+    "paper": 594,
+    "plastic": 480,
+    "trash": 137
+  },
+  "split_counts": {
+    "test": 379,
+    "train": 1766,
+    "validation": 379
+  }
+}
