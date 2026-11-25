@@ -292,3 +292,48 @@ The trained model remains available at:
 models/sortsmart.keras
 
 Prepared by Akinola Adebayo, Member 2.
+
+
+## Exact Dataset Source and Identification
+
+Dataset: TrashNet
+
+Kaggle identifier: feyzazkefe/trashnet
+
+Exact source:
+https://www.kaggle.com/datasets/feyzazkefe/trashnet
+
+Reported downloaded version: Version 1
+
+Original dataset: 2527 images.
+
+Original deduplicated dataset: 2524 images.
+
+Independently reviewed dataset: 2521 images.
+
+Training: 1764 images.
+Validation: 378 images.
+Testing: 379 images.
+
+The original TrashNet dataset was retained.
+No alternative dataset was introduced.
+
+The reviewed manifests were prepared by
+Akinola Adebayo, Member 2.
+
+Original group manifests:
+data/manifests/
+
+Reviewed Member 2 manifests:
+data/member2_manifests/
+
+The original test split remained unchanged.
+
+Full dataset provenance:
+docs/member2_akinola_adebayo_dataset.md
+
+Machine-readable dataset information:
+outputs/member2_akinola_adebayo_dataset_info.json
+
+Dataset licensing and formal team approval
+remain unverified.
