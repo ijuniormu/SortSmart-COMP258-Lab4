@@ -1,0 +1,27 @@
+{
+    "train": {
+        "original": 1766,
+        "excluded": 2,
+        "retained": 1764
+    },
+    "validation": {
+        "original": 379,
+        "excluded": 1,
+        "retained": 378
+    },
+    "test": {
+        "original": 379,
+        "excluded": 0,
+        "retained": 379
+    },
+    "total_retained": 2521,
+    "verified_image_hashes": 2521,
+    "duplicate_hashes_remaining": 0,
+    "decision": "Conflicting duplicate groups excluded following independent visual inspection.",
+    "team_approval": "Pending",
+    "original_manifests_preserved": true,
+    "dataset_source": "https://www.kaggle.com/datasets/feyzazkefe/trashnet",
+    "random_seed": 42,
+    "license_status": "Unverified",
+    "test_split_unchanged": true
+}

@@ -34,3 +34,17 @@ node_modules/
 build/
 dist/
 *.egg-info/
+
+# Member 2 reviewed dataset manifests
+!/data/member2_manifests/
+!/data/member2_manifests/*.csv
+!/data/member2_manifests/*.json
+
+# Member 2 trained Keras model
+!/models/sortsmart.keras
+
+# Allow required model artifact
+!/models/
+/models/*
+!/models/.gitkeep
+!/models/sortsmart.keras
