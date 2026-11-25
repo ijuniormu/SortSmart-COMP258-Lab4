@@ -24,7 +24,7 @@ CLASS_NAMES = [
     "trash"
 ]
 
-IMG_SIZE = (128, 128)
+IMG_SIZE = (224, 224)
 
 
 class SortSmartPredictor:
@@ -36,9 +36,21 @@ class SortSmartPredictor:
             compile=False
         )
 
-        assert self.model.input_shape == (
-            None, 128, 128, 3
-        )
+        input_shape = self.model.input_shape
+
+        if (
+            len(input_shape) != 4
+            or input_shape[-1] != 3
+            or tuple(input_shape[1:3]) not in (
+                (128, 128),
+                (224, 224)
+            )
+        ):
+            raise ValueError(
+                f"Unsupported model input shape: {input_shape}"
+            )
+
+        self.image_size = tuple(input_shape[1:3])
 
         assert self.model.output_shape == (
             None, 6
@@ -54,7 +66,7 @@ class SortSmartPredictor:
 
         image = tf.image.resize(
             image,
-            IMG_SIZE,
+            self.image_size,
             method="bilinear"
         )
 

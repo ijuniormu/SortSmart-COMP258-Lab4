@@ -20,6 +20,12 @@ from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 
 SEED = 42
 IMG_SIZE = (128, 128)
+PROPOSAL_IMG_SIZE = (224, 224)
+SUPPORTED_IMAGE_SIZES = (
+    IMG_SIZE,
+    PROPOSAL_IMG_SIZE
+)
+CONTRAST_FACTOR = 0.1
 BATCH_SIZE = 32
 EPOCHS = 8
 LEARNING_RATE = 0.001
@@ -87,16 +93,21 @@ def load_manifest(csv_path):
 
 # Section 5: Image loading and preprocessing
 
-def load_image(image_path, label):
+def load_image(image_path, label, image_size=IMG_SIZE):
     image = tf.io.read_file(image_path)
     image = tf.io.decode_jpeg(image, channels=3)
-    image = tf.image.resize(image, IMG_SIZE)
+    image = tf.image.resize(image, image_size)
     image = tf.cast(image, tf.float32)
 
     return image, label
 
 
-def create_dataset(image_paths, labels, training=False):
+def create_dataset(
+    image_paths,
+    labels,
+    training=False,
+    image_size=IMG_SIZE
+):
     dataset = tf.data.Dataset.from_tensor_slices(
         (image_paths, labels)
     )
@@ -108,7 +119,9 @@ def create_dataset(image_paths, labels, training=False):
         )
 
     dataset = dataset.map(
-        load_image,
+        lambda path, label: load_image(
+            path, label, image_size
+        ),
         num_parallel_calls=tf.data.AUTOTUNE
     )
 
@@ -120,8 +133,9 @@ def create_dataset(image_paths, labels, training=False):
 
 # Section 6: Configurable data augmentation
 
-def create_augmentation():
-    return keras.Sequential([
+def create_augmentation(use_contrast=False):
+
+    augmentation_layers = [
         layers.RandomFlip(
             "horizontal", seed=SEED
         ),
@@ -131,26 +145,59 @@ def create_augmentation():
         layers.RandomZoom(
             0.1, seed=SEED + 2
         )
-    ], name="data_augmentation")
+    ]
+
+    if use_contrast:
+        augmentation_layers.append(
+            layers.RandomContrast(
+                CONTRAST_FACTOR,
+                value_range=(0, 255),
+                seed=SEED + 3
+            )
+        )
+
+    return keras.Sequential(
+        augmentation_layers,
+        name="data_augmentation"
+    )
 
 
 # Section 7: MobileNetV2 model architecture
 
-def build_model(use_augmentation=False):
+def build_model(
+    use_augmentation=False,
+    image_size=IMG_SIZE,
+    use_contrast=False
+):
+
+    image_size = tuple(image_size)
+
+    if image_size not in SUPPORTED_IMAGE_SIZES:
+        raise ValueError(
+            "Supported resolutions are 128 and 224."
+        )
+
+    if use_contrast and not use_augmentation:
+        raise ValueError(
+            "Contrast requires augmentation."
+        )
+
     base_model = MobileNetV2(
-        input_shape=(*IMG_SIZE, 3),
+        input_shape=(*image_size, 3),
         include_top=False,
         weights="imagenet"
     )
 
     base_model.trainable = False
 
-    inputs = keras.Input(shape=(*IMG_SIZE, 3))
+    inputs = keras.Input(shape=(*image_size, 3))
 
     x = inputs
 
     if use_augmentation:
-        x = create_augmentation()(x)
+        x = create_augmentation(
+            use_contrast=use_contrast
+        )(x)
 
     x = preprocess_input(x)
 
@@ -275,7 +322,20 @@ def plot_learning_curves(history, figure_dir=FIGURE_DIR):
 
 # Section 10: Train and validate model
 
-def main(use_augmentation=True):
+def main(
+    use_augmentation=True,
+    image_size=IMG_SIZE,
+    use_contrast=False
+):
+
+    image_size = tuple(image_size)
+
+    if image_size not in SUPPORTED_IMAGE_SIZES:
+        raise ValueError("Unsupported image resolution.")
+
+    if use_contrast and not use_augmentation:
+        raise ValueError("Contrast requires augmentation.")
+
 
     keras.utils.set_random_seed(SEED)
 
@@ -284,6 +344,11 @@ def main(use_augmentation=True):
         if use_augmentation
         else "baseline"
     )
+
+    mode = mode + "_" + str(image_size[0])
+
+    if use_contrast:
+        mode = mode + "_contrast"
 
     run_root = OUTPUT_DIR / "training_runs"
     run_root.mkdir(parents=True, exist_ok=True)
@@ -304,6 +369,8 @@ def main(use_augmentation=True):
 
     print("Training mode:", mode)
     print("Augmentation enabled:", use_augmentation)
+    print("Image resolution:", image_size)
+    print("Random contrast enabled:", use_contrast)
     print("Run directory:", run_dir)
     print("SortSmart MobileNetV2 Training")
     print("Class names:", CLASS_NAMES)
@@ -317,13 +384,15 @@ def main(use_augmentation=True):
     train_ds = create_dataset(
         train_paths,
         train_labels,
-        training=True
+        training=True,
+        image_size=image_size
     )
 
     val_ds = create_dataset(
         val_paths,
         val_labels,
-        training=False
+        training=False,
+        image_size=image_size
     )
 
     for images, labels in train_ds.take(1):
@@ -333,7 +402,9 @@ def main(use_augmentation=True):
         print("Maximum pixel value:", float(tf.reduce_max(images)))
 
     model, base_model = build_model(
-        use_augmentation=use_augmentation
+        use_augmentation=use_augmentation,
+        image_size=image_size,
+        use_contrast=use_contrast
     )
 
     model.summary()
@@ -396,7 +467,7 @@ def main(use_augmentation=True):
         "class_names": CLASS_NAMES,
         "training_images": len(train_paths),
         "validation_images": len(val_paths),
-        "input_shape": [128, 128, 3],
+        "input_shape": [*image_size, 3],
         "output_shape": [NUM_CLASSES],
         "parameters_total": total_params,
         "parameters_trainable": trainable_params,
@@ -420,6 +491,9 @@ def main(use_augmentation=True):
             ),
             "zoom_factor": (
                 0.1 if use_augmentation else 0.0
+            ),
+            "contrast_factor": (
+                CONTRAST_FACTOR if use_contrast else 0.0
             ),
             "training_only": use_augmentation
         },
@@ -469,11 +543,34 @@ def cli():
         help="Train the baseline model"
     )
 
+    parser.add_argument(
+        "--image-size",
+        type=int,
+        choices=[128, 224],
+        default=128,
+        help="Select image resolution"
+    )
+
+    parser.add_argument(
+        "--contrast",
+        action="store_true",
+        help="Enable random contrast augmentation"
+    )
+
     parser.set_defaults(augmentation=True)
 
     args = parser.parse_args()
 
-    main(use_augmentation=args.augmentation)
+    if args.contrast and not args.augmentation:
+        parser.error(
+            "--contrast requires augmentation"
+        )
+
+    main(
+        use_augmentation=args.augmentation,
+        image_size=(args.image_size, args.image_size),
+        use_contrast=args.contrast
+    )
 
 
 if __name__ == "__main__":

@@ -344,6 +344,15 @@ def plot_prediction_examples(
 
 def main():
 
+    raise SystemExit(
+        "Historical 128x128 evaluator. "
+        "Use python -m src.training.evaluate_selected "
+        "for the final 224x224 deployment model."
+    )
+
+
+def historical_evaluation():
+
     print("SortSmart Final Model Evaluation")
 
     if not MODEL_PATH.is_file():
@@ -373,7 +382,7 @@ def main():
 
     model.summary()
 
-    # Load untouched test dataset
+    # Load previously evaluated test dataset
 
     test_paths, y_true = load_manifest(TEST_CSV)
 

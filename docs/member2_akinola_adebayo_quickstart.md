@@ -1,5 +1,25 @@
 # SortSmart - Member 2 Quick Start
 
+
+> **FINAL DEPLOYMENT UPDATE**
+>
+> This document contains historical development evidence.
+> Earlier 128 x 128 specifications and 83.11% test accuracy
+> describe the original model, not the current deployment.
+>
+> Current model: models/sortsmart.keras
+>
+> Current input: 224 x 224 x 3.
+>
+> Current test accuracy: 83.64%.
+>
+> For current instructions, metrics and backend integration,
+> use the [Final Deployment Specification](member2_akinola_adebayo_final_deployment.md).
+>
+> The final evaluation uses a previously evaluated test split.
+
+
+
 Author: Akinola Adebayo
 Role: ML Engineer and Evaluation Lead
 

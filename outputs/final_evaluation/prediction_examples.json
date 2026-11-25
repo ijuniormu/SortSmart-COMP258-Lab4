@@ -1,0 +1,78 @@
+{
+    "correct": [
+        {
+            "image": "data/dataset-resized/cardboard/cardboard10.jpg",
+            "actual_class": "cardboard",
+            "predicted_class": "cardboard",
+            "confidence": 0.9996065497398376
+        },
+        {
+            "image": "data/dataset-resized/cardboard/cardboard102.jpg",
+            "actual_class": "cardboard",
+            "predicted_class": "cardboard",
+            "confidence": 0.9695010185241699
+        },
+        {
+            "image": "data/dataset-resized/cardboard/cardboard110.jpg",
+            "actual_class": "cardboard",
+            "predicted_class": "cardboard",
+            "confidence": 0.5126973390579224
+        },
+        {
+            "image": "data/dataset-resized/cardboard/cardboard111.jpg",
+            "actual_class": "cardboard",
+            "predicted_class": "cardboard",
+            "confidence": 0.9372909069061279
+        },
+        {
+            "image": "data/dataset-resized/cardboard/cardboard147.jpg",
+            "actual_class": "cardboard",
+            "predicted_class": "cardboard",
+            "confidence": 0.9891918301582336
+        },
+        {
+            "image": "data/dataset-resized/cardboard/cardboard148.jpg",
+            "actual_class": "cardboard",
+            "predicted_class": "cardboard",
+            "confidence": 0.989136278629303
+        }
+    ],
+    "incorrect": [
+        {
+            "image": "data/dataset-resized/cardboard/cardboard117.jpg",
+            "actual_class": "cardboard",
+            "predicted_class": "paper",
+            "confidence": 0.499178946018219
+        },
+        {
+            "image": "data/dataset-resized/cardboard/cardboard128.jpg",
+            "actual_class": "cardboard",
+            "predicted_class": "paper",
+            "confidence": 0.9140111207962036
+        },
+        {
+            "image": "data/dataset-resized/cardboard/cardboard143.jpg",
+            "actual_class": "cardboard",
+            "predicted_class": "paper",
+            "confidence": 0.442734032869339
+        },
+        {
+            "image": "data/dataset-resized/cardboard/cardboard163.jpg",
+            "actual_class": "cardboard",
+            "predicted_class": "paper",
+            "confidence": 0.9268445372581482
+        },
+        {
+            "image": "data/dataset-resized/cardboard/cardboard191.jpg",
+            "actual_class": "cardboard",
+            "predicted_class": "paper",
+            "confidence": 0.511711835861206
+        },
+        {
+            "image": "data/dataset-resized/cardboard/cardboard220.jpg",
+            "actual_class": "cardboard",
+            "predicted_class": "trash",
+            "confidence": 0.6494229435920715
+        }
+    ]
+}

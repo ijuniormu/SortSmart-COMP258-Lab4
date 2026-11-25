@@ -228,7 +228,7 @@ def test_selected_model_backend_contract(
     )
 
     assert model.input_shape == (
-        None, 128, 128, 3
+        None, 224, 224, 3
     )
 
     assert model.output_shape == (
@@ -236,7 +236,7 @@ def test_selected_model_backend_contract(
     )
 
     probabilities = model(
-        sample_images[:1],
+        np.random.default_rng(42).uniform(0, 255, size=(1, 224, 224, 3)).astype(np.float32),
         training=False
     ).numpy()[0]
 
