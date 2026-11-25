@@ -72,8 +72,26 @@
     },
     "duplicate_hashes_across_splits": 0,
     "original_test_split_unchanged": true,
-    "dataset_license": "Unverified",
+    "dataset_license": "Original repository MIT; Kaggle-specific terms unverified",
     "team_approval": "Unconfirmed",
     "implementation_status": "Provisional academic implementation",
-    "saved_model": "models/sortsmart.keras"
+    "saved_model": "models/sortsmart.keras",
+    "original_dataset_authors": [
+        "Gary Thung",
+        "Mindy Yang"
+    ],
+    "original_repository": "https://github.com/garythung/trashnet",
+    "original_repository_license": "MIT",
+    "license_source": "https://raw.githubusercontent.com/garythung/trashnet/master/LICENSE",
+    "license_file": "docs/member2_trashnet_license.txt",
+    "source_verification": {
+        "method": "SHA256 image fingerprint comparison",
+        "original_images": 2527,
+        "local_images": 2527,
+        "matching_images": 2527,
+        "missing_images": 0,
+        "extra_images": 0,
+        "status": "PASSED",
+        "dataset_modified": false
+    }
 }

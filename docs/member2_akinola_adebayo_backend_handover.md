@@ -178,3 +178,57 @@ outputs/member2_akinola_adebayo_dataset_info.json
 
 Dataset licensing and formal team approval
 remain unverified.
+
+## Original Dataset Attribution and License Verification
+
+Original dataset: TrashNet
+
+Original authors: Gary Thung and Mindy Yang
+
+Original repository:
+https://github.com/garythung/trashnet
+
+Original license:
+https://github.com/garythung/trashnet/blob/master/LICENSE
+
+Original repository license: MIT
+
+Exact download source:
+https://www.kaggle.com/datasets/feyzazkefe/trashnet
+
+### SHA256 Source Verification
+
+The local Kaggle dataset was compared against the
+original authors' dataset-resized.zip archive.
+
+Verification results:
+
+- Original images: 2527
+- Local Kaggle images: 2527
+- Matching image fingerprints: 2527
+- Missing images: 0
+- Extra or different images: 0
+- Source verification: PASSED
+
+All image file fingerprints matched.
+
+The comparison did not modify the training dataset,
+reviewed manifests, saved model or evaluation results.
+
+The original repository license is preserved in:
+
+docs/member2_trashnet_license.txt
+
+The original MIT license provides licensing evidence
+for the source repository. Kaggle-specific terms and
+their applicability remain unverified.
+
+Formal group approval remains unconfirmed.
+
+The Member 2 contribution is intended for private
+academic collaboration, subject to applicable terms.
+
+Raw dataset images are excluded from the Git commits.
+
+Verification performed by Akinola Adebayo,
+Member 2 - ML Engineer and Evaluation Lead.
