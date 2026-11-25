@@ -232,3 +232,84 @@ Raw dataset images are excluded from the Git commits.
 
 Verification performed by Akinola Adebayo,
 Member 2 - ML Engineer and Evaluation Lead.
+
+
+## Augmentation Experiment Update
+
+An alternative model with image augmentation was trained
+and verified successfully.
+
+The original model remains selected because it achieved
+higher validation accuracy and lower validation loss.
+
+Member 3 should continue using models/sortsmart.keras.
+
+The existing preprocessing and prediction contract
+remain unchanged.
+
+See docs/member2_akinola_adebayo_augmentation.md
+for the experimental results.
+
+
+## Final Implementation and Reproducibility Update
+
+Author: Akinola Adebayo
+Member 2 - ML Engineer and Evaluation Lead
+COMP258 Fall 2026 - Group 5
+
+Image augmentation is now implemented directly in the
+configurable training pipeline, src/training/train.py.
+
+Earlier statements about omitted augmentation describe
+the original baseline development stage only.
+
+The unified pipeline supports both configurations:
+
+- python src/training/train.py --augmentation
+- python src/training/train.py --no-augmentation
+
+Both configurations were executed successfully and
+reproduced their previous validation results.
+
+| Metric | Baseline | Augmented |
+|---|---:|---:|
+| Validation accuracy | 81.75% | 77.78% |
+| Validation loss | 0.5323 | 0.6201 |
+| Epochs completed | 8 | 8 |
+| Model reload | Passed | Passed |
+
+The original baseline model remains selected because
+it achieved better validation performance.
+
+Selected model: models/sortsmart.keras
+
+New training runs are saved separately under
+outputs/training_runs/ and do not replace the
+selected model.
+
+Verification results:
+
+- Automated tests: 19 out of 19 passed.
+- Both training configurations reproduced.
+- JPEG and PNG preprocessing verified.
+- Deterministic inference verified.
+- Invalid image rejection verified.
+- Structured prediction output verified.
+- Original model and evaluation checksums preserved.
+
+Reference inference implementation:
+
+src/training/member2_predict.py
+
+Prediction evidence:
+
+docs/member2_akinola_adebayo_prediction_examples.md
+
+The original test accuracy remains 83.11%.
+No additional test evaluation was performed.
+
+Formal team approval and dataset redistribution
+permissions remain unconfirmed.
+
+The augmentation experiment was conducted after
+the original baseline test evaluation.

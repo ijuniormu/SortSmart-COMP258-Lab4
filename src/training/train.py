@@ -6,6 +6,7 @@
 
 from pathlib import Path
 import csv
+import argparse
 import numpy as np
 import matplotlib.pyplot as plt
 import tensorflow as tf
@@ -117,12 +118,25 @@ def create_dataset(image_paths, labels, training=False):
     return dataset
 
 
-# Section 6: Data augmentation
+# Section 6: Configurable data augmentation
+
+def create_augmentation():
+    return keras.Sequential([
+        layers.RandomFlip(
+            "horizontal", seed=SEED
+        ),
+        layers.RandomRotation(
+            0.1, seed=SEED + 1
+        ),
+        layers.RandomZoom(
+            0.1, seed=SEED + 2
+        )
+    ], name="data_augmentation")
 
 
 # Section 7: MobileNetV2 model architecture
 
-def build_model():
+def build_model(use_augmentation=False):
     base_model = MobileNetV2(
         input_shape=(*IMG_SIZE, 3),
         include_top=False,
@@ -133,7 +147,12 @@ def build_model():
 
     inputs = keras.Input(shape=(*IMG_SIZE, 3))
 
-    x = preprocess_input(inputs)
+    x = inputs
+
+    if use_augmentation:
+        x = create_augmentation()(x)
+
+    x = preprocess_input(x)
 
     x = base_model(x, training=False)
 
@@ -149,7 +168,11 @@ def build_model():
     model = keras.Model(
         inputs,
         outputs,
-        name="SortSmart_MobileNetV2"
+        name=(
+            "SortSmart_MobileNetV2_Augmented"
+            if use_augmentation
+            else "SortSmart_MobileNetV2"
+        )
     )
 
     # Section 8: Compile model
@@ -167,9 +190,9 @@ def build_model():
 
 # Section 9: Training callbacks
 
-def create_callbacks():
+def create_callbacks(model_path=MODEL_PATH):
     checkpoint = keras.callbacks.ModelCheckpoint(
-        filepath=str(MODEL_PATH),
+        filepath=str(model_path),
         monitor="val_loss",
         save_best_only=True,
         mode="min",
@@ -188,7 +211,7 @@ def create_callbacks():
 
 # Section 12: Generate learning curves
 
-def plot_learning_curves(history):
+def plot_learning_curves(history, figure_dir=FIGURE_DIR):
     epochs = range(
         1, len(history["accuracy"]) + 1
     )
@@ -215,7 +238,7 @@ def plot_learning_curves(history):
     plt.tight_layout()
 
     plt.savefig(
-        FIGURE_DIR / "training_accuracy.png",
+        figure_dir / "training_accuracy.png",
         dpi=150
     )
 
@@ -243,7 +266,7 @@ def plot_learning_curves(history):
     plt.tight_layout()
 
     plt.savefig(
-        FIGURE_DIR / "training_loss.png",
+        figure_dir / "training_loss.png",
         dpi=150
     )
 
@@ -252,7 +275,36 @@ def plot_learning_curves(history):
 
 # Section 10: Train and validate model
 
-def main():
+def main(use_augmentation=True):
+
+    keras.utils.set_random_seed(SEED)
+
+    mode = (
+        "augmented"
+        if use_augmentation
+        else "baseline"
+    )
+
+    run_root = OUTPUT_DIR / "training_runs"
+    run_root.mkdir(parents=True, exist_ok=True)
+
+    run_dir = run_root / (
+        mode + "_" + str(time.time_ns())
+    )
+
+    run_dir.mkdir(exist_ok=False)
+
+    model_dir = run_dir / "models"
+    figure_dir = run_dir / "figures"
+
+    model_dir.mkdir()
+    figure_dir.mkdir()
+
+    model_path = model_dir / "sortsmart.keras"
+
+    print("Training mode:", mode)
+    print("Augmentation enabled:", use_augmentation)
+    print("Run directory:", run_dir)
     print("SortSmart MobileNetV2 Training")
     print("Class names:", CLASS_NAMES)
 
@@ -280,7 +332,9 @@ def main():
         print("Minimum pixel value:", float(tf.reduce_min(images)))
         print("Maximum pixel value:", float(tf.reduce_max(images)))
 
-    model, base_model = build_model()
+    model, base_model = build_model(
+        use_augmentation=use_augmentation
+    )
 
     model.summary()
 
@@ -305,7 +359,7 @@ def main():
         train_ds,
         validation_data=val_ds,
         epochs=EPOCHS,
-        callbacks=create_callbacks()
+        callbacks=create_callbacks(model_path)
     )
 
     training_seconds = time.time() - start_time
@@ -358,27 +412,69 @@ def main():
         "training_seconds": training_seconds,
         "dropout_rate": 0.30,
         "backbone_unchanged": backbone_unchanged,
-        "saved_model": "models/sortsmart.keras"
+        "augmentation": {
+            "enabled": use_augmentation,
+            "horizontal_flip": use_augmentation,
+            "rotation_factor": (
+                0.1 if use_augmentation else 0.0
+            ),
+            "zoom_factor": (
+                0.1 if use_augmentation else 0.0
+            ),
+            "training_only": use_augmentation
+        },
+        "saved_model": str(
+            model_path.relative_to(PROJECT_ROOT)
+        )
     }
 
     with open(
-        OUTPUT_DIR / "training_history.json",
+        run_dir / "training_history.json",
         "w"
     ) as file:
         json.dump(history_data, file, indent=4)
 
     with open(
-        OUTPUT_DIR / "training_summary.json",
+        run_dir / "training_summary.json",
         "w"
     ) as file:
         json.dump(summary, file, indent=4)
 
-    plot_learning_curves(history_data)
+    plot_learning_curves(history_data, figure_dir)
 
     print("\nTraining completed successfully.")
-    print("Best model saved to:", MODEL_PATH)
-    print("Training results saved to:", OUTPUT_DIR)
+    print("Best model saved to:", model_path)
+    print("Training results saved to:", run_dir)
+
+
+def cli():
+
+    parser = argparse.ArgumentParser(
+        description="SortSmart configurable training pipeline"
+    )
+
+    options = parser.add_mutually_exclusive_group()
+
+    options.add_argument(
+        "--augmentation",
+        dest="augmentation",
+        action="store_true",
+        help="Enable image augmentation"
+    )
+
+    options.add_argument(
+        "--no-augmentation",
+        dest="augmentation",
+        action="store_false",
+        help="Train the baseline model"
+    )
+
+    parser.set_defaults(augmentation=True)
+
+    args = parser.parse_args()
+
+    main(use_augmentation=args.augmentation)
 
 
 if __name__ == "__main__":
-    main()
+    cli()

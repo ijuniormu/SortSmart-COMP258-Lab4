@@ -1,0 +1,50 @@
+{
+    "author": "Akinola Adebayo",
+    "member": 2,
+    "project": "SortSmart",
+    "automated_tests_passed": 19,
+    "automated_tests_failed": 0,
+    "training_configurations": {
+        "baseline": {
+            "validation_accuracy": 0.817460298538208,
+            "validation_loss": 0.5323335528373718,
+            "epochs_completed": 8,
+            "training_seconds": 37.6019332408905,
+            "augmentation": {
+                "enabled": false,
+                "horizontal_flip": false,
+                "rotation_factor": 0.0,
+                "zoom_factor": 0.0,
+                "training_only": false
+            },
+            "model_reload_verified": true
+        },
+        "augmented": {
+            "validation_accuracy": 0.7777777910232544,
+            "validation_loss": 0.620120108127594,
+            "epochs_completed": 8,
+            "training_seconds": 41.41223430633545,
+            "augmentation": {
+                "enabled": true,
+                "horizontal_flip": true,
+                "rotation_factor": 0.1,
+                "zoom_factor": 0.1,
+                "training_only": true
+            },
+            "model_reload_verified": true
+        }
+    },
+    "selected_model": "models/sortsmart.keras",
+    "original_model_preserved": true,
+    "original_evaluation_preserved": true,
+    "additional_test_evaluation": false,
+    "reference_inference": {
+        "jpeg": "PASSED",
+        "png": "PASSED",
+        "deterministic_inference": "PASSED",
+        "invalid_image_rejection": "PASSED",
+        "prediction_contract": "PASSED"
+    },
+    "actual_backend_integration": "Pending Member 3",
+    "formal_team_approval": "Unconfirmed"
+}
