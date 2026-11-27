@@ -1,0 +1,208 @@
+{
+    "project": "SortSmart",
+    "course": "COMP258 Neural Networks",
+    "group": "Group 5",
+    "author": "Akinola Adebayo",
+    "member": 2,
+    "role": "ML Engineer and Evaluation Lead",
+    "problem_type": "Multiclass image classification",
+    "dataset": "TrashNet",
+    "dataset_source": "https://www.kaggle.com/datasets/feyzazkefe/trashnet",
+    "model_type": "MobileNetV2 transfer learning",
+    "deployment_model": "models/sortsmart.keras",
+    "model_sha256": "e69c047f954ba19410e19d78610b5159716ceb53e5f114085b8d2dbc55c01b3f",
+    "input_shape": [
+        224,
+        224,
+        3
+    ],
+    "output_shape": [
+        6
+    ],
+    "class_names": [
+        "cardboard",
+        "glass",
+        "metal",
+        "paper",
+        "plastic",
+        "trash"
+    ],
+    "dataset_split": {
+        "training": 1764,
+        "validation": 378,
+        "test": 379
+    },
+    "seed": 42,
+    "training_configuration": {
+        "problem_type": "Multiclass image classification",
+        "dataset": "TrashNet",
+        "model": "MobileNetV2",
+        "seed": 42,
+        "class_names": [
+            "cardboard",
+            "glass",
+            "metal",
+            "paper",
+            "plastic",
+            "trash"
+        ],
+        "training_images": 1764,
+        "validation_images": 378,
+        "input_shape": [
+            224,
+            224,
+            3
+        ],
+        "output_shape": [
+            6
+        ],
+        "parameters_total": 2265670,
+        "parameters_trainable": 7686,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "sparse_categorical_crossentropy",
+        "batch_size": 32,
+        "maximum_epochs": 8,
+        "epochs_completed": 8,
+        "best_epoch": 8,
+        "best_validation_loss": 0.5478382706642151,
+        "best_validation_accuracy": 0.8148148059844971,
+        "training_seconds": 100.06200766563416,
+        "dropout_rate": 0.3,
+        "backbone_unchanged": true,
+        "augmentation": {
+            "enabled": true,
+            "horizontal_flip": true,
+            "rotation_factor": 0.1,
+            "zoom_factor": 0.1,
+            "contrast_factor": 0.1,
+            "training_only": true
+        },
+        "saved_model": "outputs/training_runs/augmented_224_contrast_1795579475276115000/models/sortsmart.keras"
+    },
+    "augmentation": {
+        "enabled": true,
+        "horizontal_flip": true,
+        "rotation_factor": 0.1,
+        "zoom_factor": 0.1,
+        "contrast_factor": 0.1,
+        "training_only": true
+    },
+    "validation_accuracy": 0.8148148059844971,
+    "validation_loss": 0.5478382706642151,
+    "test_accuracy": 0.8364116094986808,
+    "test_loss": 0.4625326991081238,
+    "macro_precision": 0.8397604676048503,
+    "macro_recall": 0.7980469140914751,
+    "macro_f1": 0.812282732487546,
+    "weighted_f1": 0.8344666164754858,
+    "correct_predictions": 317,
+    "incorrect_predictions": 62,
+    "per_class_metrics": {
+        "cardboard": {
+            "precision": 0.9122807017543859,
+            "recall": 0.8666666666666667,
+            "f1-score": 0.8888888888888888,
+            "support": 60.0
+        },
+        "glass": {
+            "precision": 0.7848101265822784,
+            "recall": 0.8157894736842105,
+            "f1-score": 0.8,
+            "support": 76.0
+        },
+        "metal": {
+            "precision": 0.8253968253968254,
+            "recall": 0.8524590163934426,
+            "f1-score": 0.8387096774193549,
+            "support": 61.0
+        },
+        "paper": {
+            "precision": 0.8617021276595744,
+            "recall": 0.9101123595505618,
+            "f1-score": 0.8852459016393442,
+            "support": 89.0
+        },
+        "plastic": {
+            "precision": 0.8082191780821918,
+            "recall": 0.8194444444444444,
+            "f1-score": 0.8137931034482758,
+            "support": 72.0
+        },
+        "trash": {
+            "precision": 0.8461538461538461,
+            "recall": 0.5238095238095238,
+            "f1-score": 0.6470588235294118,
+            "support": 21.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            52,
+            0,
+            0,
+            7,
+            0,
+            1
+        ],
+        [
+            0,
+            62,
+            3,
+            2,
+            9,
+            0
+        ],
+        [
+            0,
+            6,
+            52,
+            1,
+            2,
+            0
+        ],
+        [
+            4,
+            1,
+            2,
+            81,
+            1,
+            0
+        ],
+        [
+            0,
+            8,
+            4,
+            0,
+            59,
+            1
+        ],
+        [
+            1,
+            2,
+            2,
+            3,
+            2,
+            11
+        ]
+    ],
+    "model_reload_verified": true,
+    "probability_verification": "PASSED",
+    "backend_reference_contract": "PASSED",
+    "jpeg_inference": "PASSED",
+    "png_inference": "PASSED",
+    "deterministic_inference": "PASSED",
+    "invalid_image_rejection": "PASSED",
+    "test_set_previously_evaluated": true,
+    "selection_recorded_before_this_evaluation": true,
+    "limitations": [
+        "The existing test split was previously evaluated using the original 128 model.",
+        "The selected model did not achieve the lowest validation loss.",
+        "The smaller training-validation gap does not independently establish superior generalization.",
+        "Formal team approval of the duplicate review remains unconfirmed.",
+        "Dataset usage permissions require final team verification.",
+        "Random contrast factor 0.1 was an experimental implementation decision."
+    ],
+    "backend_integration": "Pending Member 3 verification",
+    "team_acceptance": "Pending"
+}

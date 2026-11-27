@@ -1,0 +1,142 @@
+{
+    "project": "SortSmart",
+    "course": "COMP258 Neural Networks",
+    "group": "Group 5",
+    "author": "Akinola Adebayo",
+    "member": 2,
+    "role": "ML Engineer and Evaluation Lead",
+    "recorded_at": "2026-11-25T04:09:42.436096+00:00",
+    "dataset": "TrashNet",
+    "dataset_source": "https://www.kaggle.com/datasets/feyzazkefe/trashnet",
+    "dataset_changed": false,
+    "training_images": 1764,
+    "validation_images": 378,
+    "test_images": 379,
+    "seed": 42,
+    "experiments": {
+        "baseline_128": {
+            "input_shape": [
+                128,
+                128,
+                3
+            ],
+            "validation_accuracy": 0.817460298538208,
+            "validation_loss": 0.5323335528373718,
+            "best_epoch": 8,
+            "training_seconds": 37.6019332408905,
+            "augmentation": {
+                "enabled": false,
+                "horizontal_flip": false,
+                "rotation_factor": 0.0,
+                "zoom_factor": 0.0,
+                "training_only": false
+            },
+            "model_path": "outputs/training_runs/baseline_1795575446201008000/models/sortsmart.keras",
+            "sha256": "7142ef7328eff77e941bb17b0a9773bcabd79a1bc93d5ff821e566ce35c8e542"
+        },
+        "augmented_128": {
+            "input_shape": [
+                128,
+                128,
+                3
+            ],
+            "validation_accuracy": 0.7777777910232544,
+            "validation_loss": 0.620120108127594,
+            "best_epoch": 8,
+            "training_seconds": 41.41223430633545,
+            "augmentation": {
+                "enabled": true,
+                "horizontal_flip": true,
+                "rotation_factor": 0.1,
+                "zoom_factor": 0.1,
+                "training_only": true
+            },
+            "model_path": "outputs/training_runs/augmented_1795575401348989000/models/sortsmart.keras",
+            "sha256": "915d44e366b84e0a93ef1e6173f4bbf4dbe34ce6656634dcc3b81d372b987d4d"
+        },
+        "baseline_224": {
+            "input_shape": [
+                224,
+                224,
+                3
+            ],
+            "validation_accuracy": 0.817460298538208,
+            "validation_loss": 0.5033543109893799,
+            "best_epoch": 8,
+            "training_seconds": 92.23894596099854,
+            "augmentation": {
+                "enabled": false,
+                "horizontal_flip": false,
+                "rotation_factor": 0.0,
+                "zoom_factor": 0.0,
+                "contrast_factor": 0.0,
+                "training_only": false
+            },
+            "model_path": "outputs/training_runs/baseline_224_1795579379367873000/models/sortsmart.keras",
+            "sha256": "7641821fc69c57f8a2bad8f42d40ab6f99a97da8fb3044a32d7afa2f80d99cc8"
+        },
+        "augmented_224": {
+            "input_shape": [
+                224,
+                224,
+                3
+            ],
+            "validation_accuracy": 0.8148148059844971,
+            "validation_loss": 0.5478382706642151,
+            "best_epoch": 8,
+            "training_seconds": 100.06200766563416,
+            "augmentation": {
+                "enabled": true,
+                "horizontal_flip": true,
+                "rotation_factor": 0.1,
+                "zoom_factor": 0.1,
+                "contrast_factor": 0.1,
+                "training_only": true
+            },
+            "model_path": "outputs/training_runs/augmented_224_contrast_1795579475276115000/models/sortsmart.keras",
+            "sha256": "e69c047f954ba19410e19d78610b5159716ceb53e5f114085b8d2dbc55c01b3f"
+        }
+    },
+    "lowest_validation_loss_model": "baseline_224",
+    "selected_model_configuration": "augmented_224",
+    "selected_model": {
+        "input_shape": [
+            224,
+            224,
+            3
+        ],
+        "validation_accuracy": 0.8148148059844971,
+        "validation_loss": 0.5478382706642151,
+        "best_epoch": 8,
+        "training_seconds": 100.06200766563416,
+        "augmentation": {
+            "enabled": true,
+            "horizontal_flip": true,
+            "rotation_factor": 0.1,
+            "zoom_factor": 0.1,
+            "contrast_factor": 0.1,
+            "training_only": true
+        },
+        "model_path": "outputs/training_runs/augmented_224_contrast_1795579475276115000/models/sortsmart.keras",
+        "sha256": "e69c047f954ba19410e19d78610b5159716ceb53e5f114085b8d2dbc55c01b3f"
+    },
+    "validation_accuracy_difference_pp": 0.26454925537109375,
+    "selection_reason": "The 224 x 224 augmented MobileNetV2 configuration was selected to prioritize alignment with the group proposal, including horizontal flip, rotation, zoom and contrast. The baseline achieved lower validation loss and slightly higher validation accuracy. This trade-off is explicitly acknowledged.",
+    "checkpoint_verification": {
+        "model_reload": "PASSED",
+        "validation_metrics": "PASSED",
+        "deterministic_inference": "PASSED",
+        "probability_verification": "PASSED"
+    },
+    "new_test_evaluation_performed": false,
+    "test_set_previously_evaluated": true,
+    "original_model_replaced": false,
+    "limitations": [
+        "The existing test split was previously evaluated using the original 128 model.",
+        "The selected model did not achieve the lowest validation loss.",
+        "The smaller training-validation gap does not independently establish superior generalization.",
+        "Formal team approval of the duplicate review remains unconfirmed.",
+        "Dataset usage permissions require final team verification.",
+        "Random contrast factor 0.1 was an experimental implementation decision."
+    ]
+}
