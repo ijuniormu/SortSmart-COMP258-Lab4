@@ -1,8 +1,11 @@
+
 # SortSmart - COMP258 Neural Networks Group Project
 # Member 3: Amirreza Naseri Dalfard - Backend & Model-Persistence Engineer
+# Member 5: Irhagi Junior Muderhwa - GenAI & Integration Lead
 #
 # FastAPI application: request handling only.
 # Model loading and inference live in model_service.py.
+# AI disposal guidance lives in disposal_assistant.py.
 #
 # Run from the project root:
 #     python -m uvicorn src.backend.main:app --reload --port 8000
@@ -17,15 +20,29 @@ from fastapi import FastAPI, File, HTTPException, Request, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+# GenAI integration imports
+from dotenv import load_dotenv
+from pydantic import BaseModel, Field
+from src.genai.disposal_assistant import explain_disposal
+
 from .config import ALLOWED_CONTENT_TYPES, CLASS_NAMES, Settings
 from .model_service import ImageValidationError, ModelNotLoadedError, ModelService
 from .schemas import ErrorResponse, HealthResponse, PredictionResponse
+
+# Load environment variables, including the OpenAI API key
+load_dotenv()
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s %(name)s: %(message)s",
 )
 logger = logging.getLogger("sortsmart.api")
+
+
+# Request format for AI disposal guidance
+class ExplanationRequest(BaseModel):
+    material: str = Field(alias="class")
+    confidence: float = Field(ge=0, le=1)
 
 
 def create_app(
@@ -47,7 +64,7 @@ def create_app(
         if not service.is_loaded:
             try:
                 service.load()
-            except Exception as exc:  # server still starts; /health reports it
+            except Exception as exc:
                 service.load_error = str(exc)
                 logger.exception("Model failed to load")
         app.state.model_service = service
@@ -100,8 +117,7 @@ def create_app(
         },
     )
     def predict(file: UploadFile = File(..., description="JPEG or PNG photo")):
-        # A plain "def" endpoint runs in a worker thread, so slow
-        # inference does not block other requests.
+        # Inference runs in a worker thread.
         if not service.is_loaded:
             raise HTTPException(
                 status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -116,6 +132,7 @@ def create_app(
             )
 
         data = file.file.read(settings.max_upload_bytes + 1)
+
         if len(data) > settings.max_upload_bytes:
             limit_mb = settings.max_upload_bytes / (1024 * 1024)
             raise HTTPException(
@@ -128,12 +145,58 @@ def create_app(
         except ImageValidationError as exc:
             raise HTTPException(exc.status_code, str(exc)) from exc
         except ModelNotLoadedError as exc:
-            raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, str(exc)) from exc
+            raise HTTPException(
+                status.HTTP_503_SERVICE_UNAVAILABLE, str(exc)
+            ) from exc
 
         logger.info(
-            "Prediction: %s (%.1f%%)", result["class"], result["confidence"] * 100
+            "Prediction: %s (%.1f%%)",
+            result["class"],
+            result["confidence"] * 100
         )
+
         return result
+
+    # GenAI endpoint - Member 5
+    # Generate disposal guidance based on the predicted material.
+    @app.post("/explain")
+    def explain(request: ExplanationRequest):
+
+        material = request.material.lower().strip()
+        confidence = request.confidence
+
+        # Check that the predicted material is supported
+        if material not in CLASS_NAMES:
+            raise HTTPException(
+                status_code=400,
+                detail="Unsupported material class."
+            )
+
+        logger.info(
+            "Generating AI guidance for %s (%.1f%%)",
+            material,
+            confidence * 100
+        )
+
+        # Call the OpenAI disposal assistant
+        guidance = explain_disposal(material, confidence)
+
+        # Handle unavailable AI guidance
+        if not guidance or guidance in {
+            "AI guidance is unavailable. Please try again later.",
+            "AI guidance is temporarily unavailable.",
+            "No guidance was generated."
+        }:
+            raise HTTPException(
+                status_code=503,
+                detail="AI guidance is temporarily unavailable."
+            )
+
+        logger.info("AI disposal guidance generated successfully")
+
+        return {
+            "guidance": guidance
+        }
 
     return app
 

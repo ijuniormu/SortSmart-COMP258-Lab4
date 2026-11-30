@@ -114,6 +114,6 @@ export default function App() {
         <p className="disclaimer">Do not rely on this tool to identify hazardous waste. Check your local municipal guidance.</p>
       </section>
     </main>
-    <footer><strong>SortSmart · COMP258 · Group 5</strong><p>Team: {MEMBERS.join(' · ')}</p><p>Frontend & Accessibility Engineer: Sadaf Darwish (Member 4)</p></footer>
+    <footer><strong>SortSmart · COMP258 · Group 5</strong><p>Team: {MEMBERS.join(' · ')}</p><p>Prepared by Group 5</p></footer>
   </div>;
 }
