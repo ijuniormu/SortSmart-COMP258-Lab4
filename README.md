@@ -79,3 +79,36 @@ Response: answer, route, confidence, sources
 
 1. `knowledge_base/sortsmart_user_guide.md` — original SortSmart team documentation describing the application, its six classes, how to use it, and its limitations.
 2. `knowledge_base/waste_sorting_guide.md` — paraphrased public information from the City of Toronto, accessed November 30, 2026. It supports local recycling and disposal questions. Requirements vary by municipality.
+
+## Running the Lab 4 Assistant
+
+### Install dependencies
+
+```powershell
+python -m pip install -r requirements.txt
+
+### Build the local retrieval index
+python scripts/build_index.py --chunk-size 120 --overlap 20 --name setting_a
+
+### Train and evaluate the neural router
+python src/router/train.py
+python scripts/evaluate_router.py
+
+### Run the offline demos
+python scripts/demo_offline.py
+python scripts/demo_graph.py
+
+### Start the API
+python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
+Then open http://127.0.0.1:8000/docs for the interactive API documentation.
+
+### Run tests
+python -m pytest tests/test_api.py -q
+
+### Expected API Response
+POST /chat accepts:
+JSON:
+{"message": "Can I recycle a glass jar?"}
+
+
+It returns an answer, route, confidence, and sources. The application runs in offline mode: RAG answers are based on the approved local Markdown knowledge sources, and the safe_fallback route does not call an LLM, external tool, or access secrets.
