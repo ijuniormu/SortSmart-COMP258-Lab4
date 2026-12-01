@@ -75,3 +75,7 @@ Response: answer, route, confidence, sources
 • The safe_fallback route does not call an LLM, access secrets, or use privileged tools.
 • API credentials are kept only in .env and are never committed.
 
+## Knowledge Sources
+
+1. `knowledge_base/sortsmart_user_guide.md` — original SortSmart team documentation describing the application, its six classes, how to use it, and its limitations.
+2. `knowledge_base/waste_sorting_guide.md` — paraphrased public information from the City of Toronto, accessed November 30, 2026. It supports local recycling and disposal questions. Requirements vary by municipality.
