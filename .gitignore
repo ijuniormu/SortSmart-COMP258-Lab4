@@ -34,3 +34,6 @@ node_modules/
 build/
 dist/
 *.egg-info/
+
+# Generated local RAG indexes (rebuild with scripts/build_index.py)
+artifacts/embeddings/*/
