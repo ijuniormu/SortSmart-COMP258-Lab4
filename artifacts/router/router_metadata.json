@@ -1,0 +1,11 @@
+{
+  "labels": [
+    "rag",
+    "project_info",
+    "safe_fallback"
+  ],
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "training_examples": 36,
+  "embedding_dimension": 384,
+  "confidence_threshold": 0.55
+}

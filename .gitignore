@@ -37,3 +37,10 @@ dist/
 
 # Generated local RAG indexes (rebuild with scripts/build_index.py)
 artifacts/embeddings/*/
+
+# Required Lab 4 router datasets and evaluation evidence
+!data/
+!data/router_examples.csv
+!data/router_test.csv
+!outputs/
+!outputs/router_evaluation.json
