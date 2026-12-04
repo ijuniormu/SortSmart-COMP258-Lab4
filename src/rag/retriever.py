@@ -22,6 +22,11 @@ class LocalRetriever:
         self.index = faiss.read_index(str(folder / "index.faiss"))
         self.model = SentenceTransformer(self.metadata["model"])
         self.chunks = self.metadata["chunks"]
+        # Reject an index that does not match its metadata or encoder.
+        if self.index.ntotal != len(self.chunks) or self.index.d != self.model.get_sentence_embedding_dimension():
+            raise ValueError("Index and embedding metadata do not match. Rebuild the index.")
+        if len({c['chunk_id'] for c in self.chunks}) != len(self.chunks):
+            raise ValueError("Duplicate chunk identifiers")
 
     def search(self, query: str, k: int = 3) -> list[dict]:
         if not query or not query.strip():

@@ -1,55 +1,33 @@
-
-# Python cache and virtual environments
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-.venv/
-venv/
-.pytest_cache/
-
-# Environment files
+# Environment variables and credentials
 .env
 .env.*
 !.env.example
 
-# Data and dataset manifests
-/data/*
-!/data/.gitkeep
-!/data/manifests/
-!/data/manifests/*.csv
-!/data/manifests/*.json
+# Python virtual environments
+.venv/
+venv/
+env/
 
-# Member 2 reviewed dataset manifests
-!/data/member2_manifests/
-!/data/member2_manifests/*.csv
-!/data/member2_manifests/*.json
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
 
-# Required Lab 4 router datasets
-!/data/router_examples.csv
-!/data/router_test.csv
+# Local chat history
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
 
-# Trained model artifacts
-/models/*
-!/models/.gitkeep
-!/models/sortsmart.keras
+# User-uploaded images
+uploads/
 
-# Generated local RAG indexes
-artifacts/embeddings/*/
-
-# Evaluation evidence
-!/outputs/
-!/outputs/router_evaluation.json
-
-# Node and frontend artifacts
-node_modules/
-
-# Editor and OS files
-.DS_Store
-.idea/
+# IDE and operating system files
 .vscode/
+.idea/
+.DS_Store
+Thumbs.db
 
-# Build and packaging artifacts
-build/
-dist/
-*.egg-info/
+# Temporary files
+*.log
+*.tmp

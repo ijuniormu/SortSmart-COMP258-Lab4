@@ -18,7 +18,7 @@ class NeuralRouter:
         self.metadata = json.loads(
             (folder / "router_metadata.json").read_text(encoding="utf-8")
         )
-        self.model = tf.keras.models.load_model(folder / "router.keras")
+        self.model = tf.keras.models.load_model(folder / "router.keras", compile=False)
         self.encoder = SentenceTransformer(self.metadata["embedding_model"])
 
     def route(self, text: str) -> dict:

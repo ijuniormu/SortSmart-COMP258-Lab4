@@ -1,0 +1,7 @@
+{
+  "mode": "offline",
+  "cases": 12,
+  "route_correct": 10,
+  "retrieval_hit_at_3": 1.0,
+  "human_review": "pending"
+}

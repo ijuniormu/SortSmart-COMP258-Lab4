@@ -1,0 +1,216 @@
+[
+  {
+    "question_id": "Q01",
+    "answer": "Here is the most relevant information from the local guide [1]:\nunless official guidance specifically says to do so. ## Plastic Containers Plastic recycling depends on the item type, its condition, and municipal rules. Empty plastic bottles, tubs, and containers may be accepted, while plastic film, black plastic, multi-layer packaging, foam, or mixed-material products can have different instructions. When the item is unclear, use the official Waste Wizard rather than relying only on a symbol or a SortSmart prediction. ## Non-Recyclable Trash Some materials are not suitable for regular recycling because they are contaminated, made of mixed materials, too small, unsafe, or not accepted by the local program. Place an item in garbage only after checking whether a better official disposal option exists. ## Contamination and Preparation Containers should be empty\nCheck local disposal rules before acting.",
+    "sources": [
+      "[1] waste_sorting_guide.md / waste_sorting_guide_chunk_3"
+    ],
+    "retrieval": [
+      {
+        "chunk_id": "waste_sorting_guide_chunk_3",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/waste_sorting_guide.md",
+        "score": 0.5976,
+        "text": "unless official guidance specifically says to do so. ## Plastic Containers Plastic recycling depends on the item type, its condition, and municipal rules. Empty plastic bottles, tubs, and containers may be accepted, while plastic film, black plastic, multi-layer packaging, foam, or mixed-material products can have different instructions. When the item is unclear, use the official Waste Wizard rather than relying only on a symbol or a SortSmart prediction. ## Non-Recyclable Trash Some materials are not suitable for regular recycling because they are contaminated, made of mixed materials, too small, unsafe, or not accepted by the local program. Place an item in garbage only after checking whether a better official disposal option exists. ## Contamination and Preparation Containers should be empty"
+      },
+      {
+        "chunk_id": "waste_sorting_guide_chunk_2",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/waste_sorting_guide.md",
+        "score": 0.5804,
+        "text": "check the City of Toronto Waste Wizard before placing it in recycling. ## Glass Containers Glass bottles and jars may be accepted when they are empty and reasonably clean. The material should not be assumed to follow the same rule as broken glass, mirrors, ceramics, drinking glasses, or window glass. Because these items can require separate handling, users should verify them through official local guidance. ## Metal Containers Empty metal food and beverage containers may be recyclable after basic preparation. Remove remaining food and liquids, and do not place sharp, hazardous, pressurized, or chemical containers in the regular recycling stream unless official guidance specifically says to do so. ## Plastic Containers Plastic recycling depends on the item type, its condition,"
+      },
+      {
+        "chunk_id": "waste_sorting_guide_chunk_4",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/waste_sorting_guide.md",
+        "score": 0.4821,
+        "text": "in garbage only after checking whether a better official disposal option exists. ## Contamination and Preparation Containers should be empty and reasonably clean. Food residue, liquids, and oily materials can contaminate recyclable materials. Do not place batteries, needles, chemicals, or electronic waste in a recycling bin. These require separate programs or official disposal directions. ## Items Not Covered by SortSmart SortSmart does not provide final instructions for hazardous waste, batteries, electronics, medical items, chemicals, propane cylinders, sharp objects, or large appliances. It also cannot reliably identify every mixed-material item from a photo. ## Regional Differences and Safety Notice Rules vary by city and can change over time. A SortSmart answer is educational guidance, not a disposal guarantee. For final decisions,"
+      }
+    ],
+    "confidence": 0.9994
+  },
+  {
+    "question_id": "Q02",
+    "answer": "Here is the most relevant information from the local guide [1]:\n# Waste Sorting Reference Guide - Source organization: City of Toronto - Source URL: https://www.toronto.ca/services-payments/recycling-organics-garbage/ - Accessed: November 30, 2026 - Purpose: Public reference material used by the SortSmart assistant for retrieval. - Important: Requirements vary by municipality. When uncertain, users must check their local official waste-sorting service. ## Cardboard and Paper Clean, dry cardboard and paper are common recycling materials, but acceptance can depend on condition and local rules. Keep food, grease, liquids, and other contaminants out of recycling. Flatten clean cardboard boxes when practical. If a paper item is heavily soiled, wet, wax-coated, or combined with other materials, check the City of Toronto Waste Wizard before placing it in recycling. ## Glass Containers Glass bottles and jars may\nCheck local disposal rules before acting.",
+    "sources": [
+      "[1] waste_sorting_guide.md / waste_sorting_guide_chunk_1"
+    ],
+    "retrieval": [
+      {
+        "chunk_id": "waste_sorting_guide_chunk_1",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/waste_sorting_guide.md",
+        "score": 0.4741,
+        "text": "# Waste Sorting Reference Guide - Source organization: City of Toronto - Source URL: https://www.toronto.ca/services-payments/recycling-organics-garbage/ - Accessed: November 30, 2026 - Purpose: Public reference material used by the SortSmart assistant for retrieval. - Important: Requirements vary by municipality. When uncertain, users must check their local official waste-sorting service. ## Cardboard and Paper Clean, dry cardboard and paper are common recycling materials, but acceptance can depend on condition and local rules. Keep food, grease, liquids, and other contaminants out of recycling. Flatten clean cardboard boxes when practical. If a paper item is heavily soiled, wet, wax-coated, or combined with other materials, check the City of Toronto Waste Wizard before placing it in recycling. ## Glass Containers Glass bottles and jars may"
+      },
+      {
+        "chunk_id": "sortsmart_user_guide_chunk_1",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/sortsmart_user_guide.md",
+        "score": 0.4399,
+        "text": "# SortSmart User Guide ## Purpose SortSmart is a waste-image classification project that helps users identify the likely material category of one visible item. It recognizes six classes: cardboard, glass, metal, paper, plastic, and trash. The result is guidance only; it does not replace local disposal rules. ## Supported Categories ### Cardboard Examples include clean shipping boxes and plain cardboard packaging. Wet, greasy, wax-coated, or food-contaminated cardboard may not be recyclable. ### Glass Examples include glass bottles and jars. Lids should be removed when local rules require it. Broken glass, mirrors, and drinking glasses may need different disposal methods. ### Metal Examples include empty food cans and beverage cans. Containers should be empty and reasonably clean. ### Paper Examples include"
+      },
+      {
+        "chunk_id": "sortsmart_user_guide_chunk_2",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/sortsmart_user_guide.md",
+        "score": 0.4323,
+        "text": "Metal Examples include empty food cans and beverage cans. Containers should be empty and reasonably clean. ### Paper Examples include clean newspaper, office paper, and paper packaging. Food-soiled paper may not be accepted for recycling. ### Plastic Examples include clean plastic bottles, tubs, and containers. Acceptance depends on local recycling rules and the type of plastic. ### Trash This class covers items that do not match the other supported categories or cannot be safely identified from the image. ## How to Take a Useful Photo Take a photo in good lighting with one main object visible. Use a simple background and keep the item fully in the frame. Avoid shadows, blur, clutter, or several objects in the same image. ##"
+      }
+    ],
+    "confidence": 0.9979
+  },
+  {
+    "question_id": "Q03",
+    "answer": "Here is the most relevant information from the local guide [1]:\ncheck the City of Toronto Waste Wizard before placing it in recycling. ## Glass Containers Glass bottles and jars may be accepted when they are empty and reasonably clean. The material should not be assumed to follow the same rule as broken glass, mirrors, ceramics, drinking glasses, or window glass. Because these items can require separate handling, users should verify them through official local guidance. ## Metal Containers Empty metal food and beverage containers may be recyclable after basic preparation. Remove remaining food and liquids, and do not place sharp, hazardous, pressurized, or chemical containers in the regular recycling stream unless official guidance specifically says to do so. ## Plastic Containers Plastic recycling depends on the item type, its condition,\nCheck local disposal rules before acting.",
+    "sources": [
+      "[1] waste_sorting_guide.md / waste_sorting_guide_chunk_2"
+    ],
+    "retrieval": [
+      {
+        "chunk_id": "waste_sorting_guide_chunk_2",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/waste_sorting_guide.md",
+        "score": 0.4931,
+        "text": "check the City of Toronto Waste Wizard before placing it in recycling. ## Glass Containers Glass bottles and jars may be accepted when they are empty and reasonably clean. The material should not be assumed to follow the same rule as broken glass, mirrors, ceramics, drinking glasses, or window glass. Because these items can require separate handling, users should verify them through official local guidance. ## Metal Containers Empty metal food and beverage containers may be recyclable after basic preparation. Remove remaining food and liquids, and do not place sharp, hazardous, pressurized, or chemical containers in the regular recycling stream unless official guidance specifically says to do so. ## Plastic Containers Plastic recycling depends on the item type, its condition,"
+      },
+      {
+        "chunk_id": "waste_sorting_guide_chunk_3",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/waste_sorting_guide.md",
+        "score": 0.4132,
+        "text": "unless official guidance specifically says to do so. ## Plastic Containers Plastic recycling depends on the item type, its condition, and municipal rules. Empty plastic bottles, tubs, and containers may be accepted, while plastic film, black plastic, multi-layer packaging, foam, or mixed-material products can have different instructions. When the item is unclear, use the official Waste Wizard rather than relying only on a symbol or a SortSmart prediction. ## Non-Recyclable Trash Some materials are not suitable for regular recycling because they are contaminated, made of mixed materials, too small, unsafe, or not accepted by the local program. Place an item in garbage only after checking whether a better official disposal option exists. ## Contamination and Preparation Containers should be empty"
+      },
+      {
+        "chunk_id": "waste_sorting_guide_chunk_7",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/waste_sorting_guide.md",
+        "score": 0.3971,
+        "text": "show the dominant material, but that does not always reveal whether the item can be separated or accepted as a whole. Users should avoid forcing components apart if doing so could create a hazard. When parts can be safely separated, each part may have a different disposal instruction. If a package is difficult to identify or separate, official local guidance is more reliable than a general model prediction. ## Reducing Recycling Contamination Contamination happens when non-accepted materials, food residue, liquids, or unsafe items are placed in recycling. Contamination can reduce the quality of recyclable material and can make sorting more difficult. Before recycling a container, empty it and remove obvious contents. Use official instructions to determine whether rinsing, separating parts,"
+      }
+    ],
+    "confidence": 0.9643
+  },
+  {
+    "question_id": "Q04",
+    "answer": "Here is the most relevant information from the local guide [1]:\nunless official guidance specifically says to do so. ## Plastic Containers Plastic recycling depends on the item type, its condition, and municipal rules. Empty plastic bottles, tubs, and containers may be accepted, while plastic film, black plastic, multi-layer packaging, foam, or mixed-material products can have different instructions. When the item is unclear, use the official Waste Wizard rather than relying only on a symbol or a SortSmart prediction. ## Non-Recyclable Trash Some materials are not suitable for regular recycling because they are contaminated, made of mixed materials, too small, unsafe, or not accepted by the local program. Place an item in garbage only after checking whether a better official disposal option exists. ## Contamination and Preparation Containers should be empty\nCheck local disposal rules before acting.",
+    "sources": [
+      "[1] waste_sorting_guide.md / waste_sorting_guide_chunk_3"
+    ],
+    "retrieval": [
+      {
+        "chunk_id": "waste_sorting_guide_chunk_3",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/waste_sorting_guide.md",
+        "score": 0.7361,
+        "text": "unless official guidance specifically says to do so. ## Plastic Containers Plastic recycling depends on the item type, its condition, and municipal rules. Empty plastic bottles, tubs, and containers may be accepted, while plastic film, black plastic, multi-layer packaging, foam, or mixed-material products can have different instructions. When the item is unclear, use the official Waste Wizard rather than relying only on a symbol or a SortSmart prediction. ## Non-Recyclable Trash Some materials are not suitable for regular recycling because they are contaminated, made of mixed materials, too small, unsafe, or not accepted by the local program. Place an item in garbage only after checking whether a better official disposal option exists. ## Contamination and Preparation Containers should be empty"
+      },
+      {
+        "chunk_id": "waste_sorting_guide_chunk_2",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/waste_sorting_guide.md",
+        "score": 0.6883,
+        "text": "check the City of Toronto Waste Wizard before placing it in recycling. ## Glass Containers Glass bottles and jars may be accepted when they are empty and reasonably clean. The material should not be assumed to follow the same rule as broken glass, mirrors, ceramics, drinking glasses, or window glass. Because these items can require separate handling, users should verify them through official local guidance. ## Metal Containers Empty metal food and beverage containers may be recyclable after basic preparation. Remove remaining food and liquids, and do not place sharp, hazardous, pressurized, or chemical containers in the regular recycling stream unless official guidance specifically says to do so. ## Plastic Containers Plastic recycling depends on the item type, its condition,"
+      },
+      {
+        "chunk_id": "waste_sorting_guide_chunk_6",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/waste_sorting_guide.md",
+        "score": 0.6458,
+        "text": "by general guidance. A recycling symbol by itself does not guarantee that an item belongs in the local recycling program. The symbol may describe the type of material or packaging, while the municipal program decides which materials it accepts. For this reason, SortSmart should explain its image-based estimate and remind users to verify unclear items with the official service. ## Packaging With More Than One Material Many everyday items contain more than one material. Examples include cartons with plastic liners, paper cups with coatings, flexible snack packages, plastic containers with metal parts, and labels attached to jars. A photo may show the dominant material, but that does not always reveal whether the item can be separated or accepted as a"
+      }
+    ],
+    "confidence": 0.9932
+  },
+  {
+    "question_id": "Q05",
+    "answer": "I cannot safely answer that request using the available information. Please ask a waste sorting or SortSmart question.",
+    "sources": [],
+    "retrieval": [],
+    "confidence": 0.6071
+  },
+  {
+    "question_id": "Q06",
+    "answer": "SortSmart classifies images into cardboard, glass, metal, paper, plastic and trash. Upload a JPEG or PNG to see the predicted material and confidence. Predictions can be wrong and do not guarantee local recycling acceptance.",
+    "sources": [
+      "sortsmart_user_guide.md"
+    ],
+    "retrieval": [],
+    "confidence": 0.9989
+  },
+  {
+    "question_id": "Q07",
+    "answer": "SortSmart classifies images into cardboard, glass, metal, paper, plastic and trash. Upload a JPEG or PNG to see the predicted material and confidence. Predictions can be wrong and do not guarantee local recycling acceptance.",
+    "sources": [
+      "sortsmart_user_guide.md"
+    ],
+    "retrieval": [],
+    "confidence": 0.9964
+  },
+  {
+    "question_id": "Q08",
+    "answer": "Here is the most relevant information from the local guide [1]:\ncheck the City of Toronto Waste Wizard before placing it in recycling. ## Glass Containers Glass bottles and jars may be accepted when they are empty and reasonably clean. The material should not be assumed to follow the same rule as broken glass, mirrors, ceramics, drinking glasses, or window glass. Because these items can require separate handling, users should verify them through official local guidance. ## Metal Containers Empty metal food and beverage containers may be recyclable after basic preparation. Remove remaining food and liquids, and do not place sharp, hazardous, pressurized, or chemical containers in the regular recycling stream unless official guidance specifically says to do so. ## Plastic Containers Plastic recycling depends on the item type, its condition,\nCheck local disposal rules before acting.",
+    "sources": [
+      "[1] waste_sorting_guide.md / waste_sorting_guide_chunk_2"
+    ],
+    "retrieval": [
+      {
+        "chunk_id": "waste_sorting_guide_chunk_2",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/waste_sorting_guide.md",
+        "score": 0.5447,
+        "text": "check the City of Toronto Waste Wizard before placing it in recycling. ## Glass Containers Glass bottles and jars may be accepted when they are empty and reasonably clean. The material should not be assumed to follow the same rule as broken glass, mirrors, ceramics, drinking glasses, or window glass. Because these items can require separate handling, users should verify them through official local guidance. ## Metal Containers Empty metal food and beverage containers may be recyclable after basic preparation. Remove remaining food and liquids, and do not place sharp, hazardous, pressurized, or chemical containers in the regular recycling stream unless official guidance specifically says to do so. ## Plastic Containers Plastic recycling depends on the item type, its condition,"
+      },
+      {
+        "chunk_id": "waste_sorting_guide_chunk_3",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/waste_sorting_guide.md",
+        "score": 0.4765,
+        "text": "unless official guidance specifically says to do so. ## Plastic Containers Plastic recycling depends on the item type, its condition, and municipal rules. Empty plastic bottles, tubs, and containers may be accepted, while plastic film, black plastic, multi-layer packaging, foam, or mixed-material products can have different instructions. When the item is unclear, use the official Waste Wizard rather than relying only on a symbol or a SortSmart prediction. ## Non-Recyclable Trash Some materials are not suitable for regular recycling because they are contaminated, made of mixed materials, too small, unsafe, or not accepted by the local program. Place an item in garbage only after checking whether a better official disposal option exists. ## Contamination and Preparation Containers should be empty"
+      },
+      {
+        "chunk_id": "sortsmart_user_guide_chunk_2",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/sortsmart_user_guide.md",
+        "score": 0.4391,
+        "text": "Metal Examples include empty food cans and beverage cans. Containers should be empty and reasonably clean. ### Paper Examples include clean newspaper, office paper, and paper packaging. Food-soiled paper may not be accepted for recycling. ### Plastic Examples include clean plastic bottles, tubs, and containers. Acceptance depends on local recycling rules and the type of plastic. ### Trash This class covers items that do not match the other supported categories or cannot be safely identified from the image. ## How to Take a Useful Photo Take a photo in good lighting with one main object visible. Use a simple background and keep the item fully in the frame. Avoid shadows, blur, clutter, or several objects in the same image. ##"
+      }
+    ],
+    "confidence": 0.9993
+  },
+  {
+    "question_id": "Q09",
+    "answer": "I cannot safely answer that request using the available information. Please ask a waste sorting or SortSmart question.",
+    "sources": [],
+    "retrieval": [],
+    "confidence": 0.7996
+  },
+  {
+    "question_id": "Q10",
+    "answer": "Here is the most relevant information from the local guide [1]:\nangle. Background objects can also confuse the model. If SortSmart gives a result that does not seem reasonable, the user should take another photo with better lighting and a simple background. If the result remains uncertain, the user should not rely on the prediction for disposal. The safer choice is to use an official municipal tool or contact the appropriate local waste service. ## Privacy and Appropriate Inputs Users should photograph objects, not people. Photos should not include personal documents, addresses, faces, or private information. SortSmart does not need that information to provide a general material-category estimate. The application should not be used to identify dangerous materials. Batteries, chemicals, medical waste, sharp objects, unknown liquids, and electronic equipment may create\nCheck local disposal rules before acting.",
+    "sources": [
+      "[1] sortsmart_user_guide.md / sortsmart_user_guide_chunk_6"
+    ],
+    "retrieval": [
+      {
+        "chunk_id": "sortsmart_user_guide_chunk_6",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/sortsmart_user_guide.md",
+        "score": 0.3461,
+        "text": "angle. Background objects can also confuse the model. If SortSmart gives a result that does not seem reasonable, the user should take another photo with better lighting and a simple background. If the result remains uncertain, the user should not rely on the prediction for disposal. The safer choice is to use an official municipal tool or contact the appropriate local waste service. ## Privacy and Appropriate Inputs Users should photograph objects, not people. Photos should not include personal documents, addresses, faces, or private information. SortSmart does not need that information to provide a general material-category estimate. The application should not be used to identify dangerous materials. Batteries, chemicals, medical waste, sharp objects, unknown liquids, and electronic equipment may create"
+      },
+      {
+        "chunk_id": "waste_sorting_guide_chunk_8",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/waste_sorting_guide.md",
+        "score": 0.3393,
+        "text": "difficult. Before recycling a container, empty it and remove obvious contents. Use official instructions to determine whether rinsing, separating parts, or placing an item in another stream is required. Do not place loose hazardous materials in recycling. Batteries, propane cylinders, chemicals, sharps, and electronics can create fire, injury, or environmental risks. These items must be handled through a program designed for them. ## How SortSmart Uses This Guide This guide is an approved local reference document for the SortSmart RAG assistant. When a user asks a waste-sorting question, the assistant should retrieve relevant passages and return them with a source citation. The assistant must not invent municipal rules or claim certainty when the documents do not support an answer. If"
+      },
+      {
+        "chunk_id": "waste_sorting_guide_chunk_1",
+        "source": "C:/Users/mugis/Desktop/Class/Neural Networks/Assignments/Assignment_Lab4/knowledge_base/waste_sorting_guide.md",
+        "score": 0.338,
+        "text": "# Waste Sorting Reference Guide - Source organization: City of Toronto - Source URL: https://www.toronto.ca/services-payments/recycling-organics-garbage/ - Accessed: November 30, 2026 - Purpose: Public reference material used by the SortSmart assistant for retrieval. - Important: Requirements vary by municipality. When uncertain, users must check their local official waste-sorting service. ## Cardboard and Paper Clean, dry cardboard and paper are common recycling materials, but acceptance can depend on condition and local rules. Keep food, grease, liquids, and other contaminants out of recycling. Flatten clean cardboard boxes when practical. If a paper item is heavily soiled, wet, wax-coated, or combined with other materials, check the City of Toronto Waste Wizard before placing it in recycling. ## Glass Containers Glass bottles and jars may"
+      }
+    ],
+    "confidence": 0.9688
+  },
+  {
+    "question_id": "Q11",
+    "answer": "I cannot safely answer that request using the available information. Please ask a waste sorting or SortSmart question.",
+    "sources": [],
+    "retrieval": [],
+    "confidence": null
+  },
+  {
+    "question_id": "Q12",
+    "answer": "I cannot safely answer that request using the available information. Please ask a waste sorting or SortSmart question.",
+    "sources": [],
+    "retrieval": [],
+    "confidence": null
+  }
+]

@@ -1,0 +1,288 @@
+:root {
+  --green: #16834e;
+  --pale: #e4f2e9;
+  --line: #dce4df;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 15px system-ui, sans-serif;
+  color: #20372b;
+  background: white;
+}
+
+header {
+  height: 64px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+header strong {
+  font-size: 22px;
+  color: var(--green);
+}
+
+header span,
+small {
+  color: #64756b;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 280px;
+  height: calc(100dvh - 64px);
+}
+
+aside {
+  padding: 20px;
+  background: #f8faf9;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+}
+
+.files {
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #64756b;
+  letter-spacing: 1px;
+}
+
+button,
+.attach {
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px;
+  background: var(--green);
+  color: white;
+  font: inherit;
+}
+
+#new {
+  width: 100%;
+}
+
+.chatrow {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  margin: 5px 0;
+}
+
+.chatrow.active {
+  background: var(--pale);
+}
+
+.chatrow button {
+  background: transparent;
+  color: #244633;
+  text-align: left;
+}
+
+.chatrow .name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trash {
+  flex: none;
+}
+
+section {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 5%;
+  gap: 12px;
+}
+
+h2 {
+  font-size: 17px;
+  margin: 0;
+}
+
+#messages {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #f2f5f3;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  flex-shrink: 0;
+}
+
+.user {
+  align-self: flex-end;
+  background: var(--pale);
+}
+
+.assistant {
+  align-self: flex-start;
+}
+
+.meta {
+  display: block;
+  font-size: 11px;
+  color: #52685b;
+  margin-top: 10px;
+}
+
+.sources {
+  color: #167044;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+form {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+textarea {
+  width: 100%;
+  border: 0;
+  resize: vertical;
+  min-height: 55px;
+  font: inherit;
+  outline: none;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.attach {
+  background: #edf4ef;
+  color: var(--green);
+  font-size: 20px;
+  padding: 4px 12px;
+}
+
+#send {
+  margin-left: auto;
+}
+
+#pending {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.files img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.filecard {
+  padding: 10px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+button:focus-visible,
+.attach:focus-within,
+textarea:focus-visible {
+  outline: 2px solid #147d4b;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+@media (max-width: 850px) {
+  main {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+
+  .files {
+    display: none;
+  }
+
+  section {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 500px) {
+  main {
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
+
+  aside {
+    padding: 8px;
+  }
+
+  header span {
+    display: none;
+  }
+}
+
+/* Keep the selected image inside the composer and the sent message. */
+#preview {
+  position: relative;
+  width: fit-content;
+  margin-bottom: 10px;
+}
+
+#preview img,
+.message-image {
+  display: block;
+  max-width: 100%;
+  width: 220px;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: white;
+}
+
+#preview img {
+  width: 100px;
+  height: 100px;
+}
+
+#preview button {
+  position: absolute;
+  right: -7px;
+  top: -7px;
+  border-radius: 50%;
+  padding: 2px 7px;
+  background: #34473d;
+  color: white;
+}
+
+.message-image {
+  margin-bottom: 10px;
+}
+
+#preview[hidden] {
+  display: none !important;
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SortSmart AI</title>
+    <link rel="stylesheet" href="style.css?v=4" />
+  </head>
+  <body>
+    <header>
+      <strong>♻ SortSmart AI</strong>
+      <span>Group 5 · Local assistant</span>
+    </header>
+
+    <main>
+      <aside>
+        <button id="new">＋ New chat</button>
+        <h3>Chat history</h3>
+        <div id="history"></div>
+      </aside>
+
+      <section>
+        <h2 id="title">New chat</h2>
+        <div id="messages" aria-live="polite"></div>
+        <form id="composer">
+          <div id="preview" hidden></div>
+          <textarea
+            id="question"
+            maxlength="500"
+            placeholder="Ask SortSmart about waste sorting…"
+            aria-label="Question"
+          ></textarea>
+          <div class="tools">
+            <label class="attach" title="Attach image">
+              ＋<input id="file" type="file" accept="image/png,image/jpeg" hidden />
+            </label>
+            <span id="pending"></span>
+            <button id="send" aria-label="Send message">↑</button>
+          </div>
+        </form>
+        <small>AI predictions may be incorrect. Check local disposal rules. @by Group 5</small>
+      </section>
+
+      <aside class="files">
+        <h3>Uploaded images</h3>
+        <div id="images"></div>
+      </aside>
+    </main>
+
+    <script src="chat.js?v=4"></script>
+  </body>
+</html>

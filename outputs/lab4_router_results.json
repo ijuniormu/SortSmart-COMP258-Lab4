@@ -1,0 +1,63 @@
+{
+  "labels": [
+    "rag",
+    "project_info",
+    "safe_fallback"
+  ],
+  "train_count": 90,
+  "validation_count": 30,
+  "test_count": 30,
+  "validation_threshold_accuracy": {
+    "0.0": 0.9666666666666667,
+    "0.45": 0.9666666666666667,
+    "0.55": 0.9666666666666667,
+    "0.65": 0.9666666666666667,
+    "0.75": 0.9666666666666667
+  },
+  "threshold": 0.75,
+  "mlp_accuracy": 0.9666666666666667,
+  "baseline_accuracy": 1.0,
+  "mlp_confusion": [
+    [
+      9,
+      0,
+      1
+    ],
+    [
+      0,
+      10,
+      0
+    ],
+    [
+      0,
+      0,
+      10
+    ]
+  ],
+  "baseline_confusion": [
+    [
+      10,
+      0,
+      0
+    ],
+    [
+      0,
+      10,
+      0
+    ],
+    [
+      0,
+      0,
+      10
+    ]
+  ],
+  "parameters": 24835,
+  "manual_parameters": 24835,
+  "errors": [
+    {
+      "text": "Are all resin types accepted by every municipality?",
+      "expected": "rag",
+      "predicted": "safe_fallback"
+    }
+  ]
+}
