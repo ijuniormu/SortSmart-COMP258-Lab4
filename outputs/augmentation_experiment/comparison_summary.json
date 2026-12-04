@@ -1,0 +1,25 @@
+{
+    "author": "Akinola Adebayo",
+    "member": 2,
+    "project": "SortSmart",
+    "dataset": "TrashNet",
+    "baseline_validation_accuracy": 0.817460298538208,
+    "augmented_validation_accuracy": 0.7777777910232544,
+    "baseline_validation_loss": 0.5323335528373718,
+    "augmented_validation_loss": 0.620120108127594,
+    "validation_accuracy_change_percentage_points": -3.9682507514953613,
+    "augmentation_layers": [
+        "RandomFlip",
+        "RandomRotation",
+        "RandomZoom"
+    ],
+    "augmented_model_reload": "PASSED",
+    "training_augmentation": "PASSED",
+    "inference_augmentation_disabled": "PASSED",
+    "deterministic_inference": "PASSED",
+    "probability_verification": "PASSED",
+    "augmented_test_evaluated": false,
+    "experiment_after_baseline_test": true,
+    "selected_model": "models/sortsmart.keras",
+    "selection_reason": "Lower validation loss and higher validation accuracy"
+}

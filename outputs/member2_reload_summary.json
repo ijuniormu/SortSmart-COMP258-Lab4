@@ -1,0 +1,26 @@
+{
+    "saved_model": "models/sortsmart.keras",
+    "model_loaded": true,
+    "retraining_required": false,
+    "input_shape": [
+        128,
+        128,
+        3
+    ],
+    "output_shape": [
+        6
+    ],
+    "class_names": [
+        "cardboard",
+        "glass",
+        "metal",
+        "paper",
+        "plastic",
+        "trash"
+    ],
+    "verification_samples": 8,
+    "verification_split": "train",
+    "consistent_predictions": true,
+    "probability_check": "PASSED",
+    "reload_verification": "PASSED"
+}

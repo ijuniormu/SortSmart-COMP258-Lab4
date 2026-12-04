@@ -1,3 +1,4 @@
+
 # Python cache and virtual environments
 __pycache__/
 *.py[cod]
@@ -5,24 +6,42 @@ __pycache__/
 *.pyd
 .venv/
 venv/
+.pytest_cache/
 
 # Environment files
 .env
 .env.*
 !.env.example
 
-# Data and model artifacts
-# Keep these directories for project structure, but do not commit large runtime files
+# Data and dataset manifests
 /data/*
 !/data/.gitkeep
 !/data/manifests/
 !/data/manifests/*.csv
 !/data/manifests/*.json
+
+# Member 2 reviewed dataset manifests
+!/data/member2_manifests/
+!/data/member2_manifests/*.csv
+!/data/member2_manifests/*.json
+
+# Required Lab 4 router datasets
+!/data/router_examples.csv
+!/data/router_test.csv
+
+# Trained model artifacts
 /models/*
 !/models/.gitkeep
-/models/**/*.keras
+!/models/sortsmart.keras
 
-# Node / frontend artifacts
+# Generated local RAG indexes
+artifacts/embeddings/*/
+
+# Evaluation evidence
+!/outputs/
+!/outputs/router_evaluation.json
+
+# Node and frontend artifacts
 node_modules/
 
 # Editor and OS files
@@ -34,13 +53,3 @@ node_modules/
 build/
 dist/
 *.egg-info/
-
-# Generated local RAG indexes (rebuild with scripts/build_index.py)
-artifacts/embeddings/*/
-
-# Required Lab 4 router datasets and evaluation evidence
-!data/
-!data/router_examples.csv
-!data/router_test.csv
-!outputs/
-!outputs/router_evaluation.json

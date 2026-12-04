@@ -1,0 +1,47 @@
+{
+    "problem_type": "Multiclass image classification",
+    "dataset": "TrashNet",
+    "model": "MobileNetV2",
+    "seed": 42,
+    "class_names": [
+        "cardboard",
+        "glass",
+        "metal",
+        "paper",
+        "plastic",
+        "trash"
+    ],
+    "training_images": 1764,
+    "validation_images": 378,
+    "input_shape": [
+        224,
+        224,
+        3
+    ],
+    "output_shape": [
+        6
+    ],
+    "parameters_total": 2265670,
+    "parameters_trainable": 7686,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "loss": "sparse_categorical_crossentropy",
+    "batch_size": 32,
+    "maximum_epochs": 8,
+    "epochs_completed": 8,
+    "best_epoch": 8,
+    "best_validation_loss": 0.5478382706642151,
+    "best_validation_accuracy": 0.8148148059844971,
+    "training_seconds": 100.06200766563416,
+    "dropout_rate": 0.3,
+    "backbone_unchanged": true,
+    "augmentation": {
+        "enabled": true,
+        "horizontal_flip": true,
+        "rotation_factor": 0.1,
+        "zoom_factor": 0.1,
+        "contrast_factor": 0.1,
+        "training_only": true
+    },
+    "saved_model": "outputs/training_runs/augmented_224_contrast_1795579475276115000/models/sortsmart.keras"
+}
